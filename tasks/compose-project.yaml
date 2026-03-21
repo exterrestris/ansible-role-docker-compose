@@ -1,6 +1,6 @@
 ---
 - name: create {{ _project_label }} directory
-  file:
+  ansible.builtin.file:
     dest: "{{ _project_dir }}"
     state: directory
     owner: "{{ _project_owner }}"

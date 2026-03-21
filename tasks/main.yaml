@@ -1,5 +1,5 @@
 - name: generate docker compose files
-  include_tasks: compose-project.yaml
+  ansible.builtin.include_tasks: compose-project.yaml
   vars:
     _project_label: "{{ project.name | default(project.project_dir) ~ ' project' }}"
     _project_owner: "{{ project.project_owner | default(compose_owner) }}"
