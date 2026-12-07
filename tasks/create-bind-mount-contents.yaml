@@ -21,6 +21,21 @@
   when:
     - (directory.type | default('file')) == 'directory'
 
+- name: create {{ _project_label }} bind mount implicit subdirecories
+  ansible.builtin.file:
+    dest: "{{ volume.source if volume.source.startswith('/') else _project_dir ~ '/' ~ volume.source }}/{{ file.name | ansible.builtin.dirname }}"
+    state: directory
+    owner: "{{ file.owner | default(volume.owner | default(_bind_file_owner)) }}"
+    group: "{{ file.group | default(volume.group | default(_bind_file_group)) }}"
+    mode: "{{ volume.mode | default(_bind_dir_mode) }}"
+  loop: "{{ volume.contents }}"
+  loop_control:
+    loop_var: file
+    label: "{{ volume.source }}/{{ file.name | ansible.builtin.dirname }}"
+  when:
+    - (file.type | default('file')) != 'directory'
+    - (file.name | ansible.builtin.dirname) != ''
+
 - name: create {{ _project_label }} bind mount files from templates
   ansible.builtin.template:
     src: "{{ file.template }}"
