@@ -1,7 +1,7 @@
 ---
-- name: create {{ _project_label }} bind mount subdirecories
+- name: 'populate {{ _project_label }} bind directory "{{ volume.source }}": create subdirectories'
   ansible.builtin.file:
-    dest: "{{ volume.source if volume.source.startswith('/') else _project_dir ~ '/' ~ volume.source }}/{{ directory.name }}"
+    dest: "{{ volume.path }}/{{ directory.name }}"
     state: directory
     owner: "{{ directory.owner | default(volume.owner | default(_bind_file_owner)) }}"
     group: "{{ directory.group | default(volume.group | default(_bind_file_group)) }}"
@@ -21,9 +21,9 @@
   when:
     - (directory.type | default('file')) == 'directory'
 
-- name: create {{ _project_label }} bind mount implicit subdirecories
+- name: 'populate {{ _project_label }} bind directory "{{ volume.source }}": create implicit subdirectories'
   ansible.builtin.file:
-    dest: "{{ volume.source if volume.source.startswith('/') else _project_dir ~ '/' ~ volume.source }}/{{ file.name | ansible.builtin.dirname }}"
+    dest: "{{ volume.path }}/{{ file.name | ansible.builtin.dirname }}"
     state: directory
     owner: "{{ file.owner | default(volume.owner | default(_bind_file_owner)) }}"
     group: "{{ file.group | default(volume.group | default(_bind_file_group)) }}"
@@ -36,10 +36,10 @@
     - (file.type | default('file')) != 'directory'
     - (file.name | ansible.builtin.dirname) != ''
 
-- name: create {{ _project_label }} bind mount files from templates
+- name: 'populate {{ _project_label }} bind directory "{{ volume.source }}": create files from templates'
   ansible.builtin.template:
     src: "{{ file.template }}"
-    dest: "{{ volume.source if volume.source.startswith('/') else _project_dir ~ '/' ~ volume.source }}/{{ file.name }}"
+    dest: "{{ volume.path }}/{{ file.name }}"
     owner: "{{ file.owner | default(volume.owner | default(_bind_file_owner)) }}"
     group: "{{ file.group | default(volume.group | default(_bind_file_group)) }}"
     mode: "{{ file.mode | default(volume.mode | default(_bind_file_mode)) }}"
@@ -58,9 +58,9 @@
   when:
     - (file.type | default('file')) == 'file'
 
-- name: create {{ _project_label }} bind mount files from data
+- name: 'populate {{ _project_label }} bind directory "{{ volume.source }}": create files from data'
   ansible.builtin.copy:
-    dest: "{{ volume.source if volume.source.startswith('/') else _project_dir ~ '/' ~ volume.source }}/{{ file.name }}"
+    dest: "{{ volume.path }}/{{ file.name }}"
     content: "{{ file.data if file.data is defined else file.lines | join('\n') }}"
     owner: "{{ file.owner | default(volume.owner | default(_bind_file_owner)) }}"
     group: "{{ file.group | default(volume.group | default(_bind_file_group)) }}"
@@ -85,10 +85,10 @@
         | rejectattr('template', 'defined')
       }}
 
-- name: create {{ _project_label }} bind mount files from source files
+- name: 'populate {{ _project_label }} bind directory "{{ volume.source }}": create files from source files'
   ansible.builtin.copy:
     src: "{{ file.file }}"
-    dest: "{{ volume.source if volume.source.startswith('/') else _project_dir ~ '/' ~ volume.source }}/{{ file.name }}"
+    dest: "{{ volume.path }}/{{ file.name }}"
     owner: "{{ file.owner | default(volume.owner | default(_bind_file_owner)) }}"
     group: "{{ file.group | default(volume.group | default(_bind_file_group)) }}"
     mode: "{{ file.mode | default(volume.mode | default(_bind_file_mode)) }}"
@@ -108,10 +108,10 @@
   when:
     - (file.type | default('file')) == 'file'
 
-- name: create {{ _project_label }} bind mount files from urls
+- name: 'populate {{ _project_label }} bind directory "{{ volume.source }}": create files from urls'
   ansible.builtin.get_url:
     url: "{{ file.url }}"
-    dest: "{{ volume.source if volume.source.startswith('/') else _project_dir ~ '/' ~ volume.source }}/{{ file.name }}"
+    dest: "{{ volume.path }}/{{ file.name }}"
     owner: "{{ file.owner | default(volume.owner | default(_bind_file_owner)) }}"
     group: "{{ file.group | default(volume.group | default(_bind_file_group)) }}"
     mode: "{{ file.mode | default(volume.mode | default(_bind_file_mode)) }}"
