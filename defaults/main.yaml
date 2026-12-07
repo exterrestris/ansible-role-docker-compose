@@ -29,6 +29,8 @@ compose_bind_file_group: "{{ compose_group }}"
 
 compose_bind_file_mode: "{{ compose_file_mode }}"
 
+compose_bind_dir_mode: "{{ compose_dir_mode }}"
+
 compose_env_file_owner: "{{ compose_owner }}"
 
 compose_env_file_group: "{{ compose_group }}"

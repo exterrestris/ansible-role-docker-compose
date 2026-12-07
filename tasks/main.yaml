@@ -11,6 +11,7 @@
     _bind_file_owner: "{{ project.default_file_owner | default(compose_bind_file_owner) }}"
     _bind_file_group: "{{ project.default_file_group | default(compose_bind_file_group) }}"
     _bind_file_mode: "{{ project.default_file_mode | default(compose_bind_file_mode) }}"
+    _bind_dir_mode: "{{ project.default_dir_mode | default(compose_bind_dir_mode) }}"
     _env_file_owner: "{{ project.env_file_owner | default(compose_env_file_owner) }}"
     _env_file_group: "{{ project.env_file_group | default(compose_env_file_group) }}"
     _env_file_mode: "{{ project.env_file_mode | default(compose_env_file_mode) }}"

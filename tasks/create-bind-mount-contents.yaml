@@ -5,7 +5,7 @@
     state: directory
     owner: "{{ directory.owner | default(volume.owner | default(_bind_file_owner)) }}"
     group: "{{ directory.group | default(volume.group | default(_bind_file_group)) }}"
-    mode: "{{ directory.mode | default(volume.mode | default(_bind_file_mode)) }}"
+    mode: "{{ directory.mode | default(volume.mode | default(_bind_dir_mode)) }}"
   loop: >-
     {{
       volume.contents
